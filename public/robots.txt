@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.homiscare.in/sitemap.xml
+Sitemap: https://homiscare.in/sitemap.xml
