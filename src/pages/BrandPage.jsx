@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from "react";
+import { Helmet } from "react-helmet-async";
 import { useNavigate, useParams } from "react-router-dom";
 import {
   FiArrowLeft,
@@ -1136,6 +1137,12 @@ const brandConfig = useMemo(() => {
 
   const currentBrand = brandConfig.brand;
 
+  const brandTitle = `Buy ${currentBrand} Homeopathic Medicines Online | Homiscare`;
+
+const brandDescription = `Shop ${currentBrand} homeopathic medicines online at Homiscare. Explore available products and trusted homeopathic brands with delivery across India.`;
+
+const brandCanonical = `https://homiscare.in/brand/${encodeURIComponent(brandName)}`;
+
   const products = useMemo(() => {
     if (currentBrand === "Bakson") {
   return BAKSON_PRODUCTS.map((name) => ({
@@ -1371,7 +1378,22 @@ if (currentBrand === "Wheezal") {
   // RENDER
   // =======================================================
 
-  return (
+return (
+  <>
+    <Helmet>
+      <title>{brandTitle}</title>
+
+      <meta
+        name="description"
+        content={brandDescription}
+      />
+
+      <link
+        rel="canonical"
+        href={brandCanonical}
+      />
+    </Helmet>
+
     <div className="min-h-screen bg-white">
 
       {/* =================================================
@@ -2004,6 +2026,7 @@ if (currentBrand === "Wheezal") {
       </section>
 
     </div>
+  </>
   );
 }
 

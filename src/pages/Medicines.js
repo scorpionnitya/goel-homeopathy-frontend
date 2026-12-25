@@ -1,3 +1,4 @@
+import { Helmet } from "react-helmet-async";
 import { useState, useEffect } from "react";
 import { useSearchParams } from "react-router-dom";
 import toast from "react-hot-toast";
@@ -302,6 +303,22 @@ const data = filteredData;
 
 
   return (
+  <>
+    <Helmet>
+      <title>Buy Homeopathic Medicines Online in India | Homiscare</title>
+      <meta
+        name="description"
+        content="Explore homeopathic dilutions, mother tinctures, biochemic salts and more at Homiscare. Shop trusted homeopathic medicine brands with delivery across India."
+      />
+      <link rel="canonical" href="https://homiscare.in/medicines" />
+    </Helmet>
+
+    <div
+      className="fadeUp"
+      style={{
+        padding: isMobile ? "8px" : "40px"
+      }}
+    >
     <div
   className="fadeUp"
   style={{
@@ -809,6 +826,8 @@ fontSize: isMobile ? "11px" : "14px",
       </div>
     )}
     </div>
+  </div>
+  </>
   );
 }
 

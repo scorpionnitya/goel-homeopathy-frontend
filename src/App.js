@@ -6,6 +6,7 @@ import {
 } from "react-router-dom";
 
 import { useState, useEffect } from "react";
+import { Helmet } from "react-helmet-async";
 
 import Medicines from "./pages/Medicines";
 import About from "./pages/About";
@@ -130,7 +131,16 @@ function App() {
 
   return (
     <Router>
-      <Toaster position="top-right" />
+  <Helmet>
+    <title>Buy Homeopathic Medicines Online in India | Homiscare</title>
+
+    <meta
+      name="description"
+      content="Shop homeopathic medicines online at Homiscare. Explore dilutions, mother tinctures, biochemic salts and trusted brands with delivery across India."
+    />
+  </Helmet>
+
+  <Toaster position="top-right" />
 
       <div
         style={{
